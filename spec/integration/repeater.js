@@ -1,6 +1,6 @@
 const Promise = require('bluebird');
 
-module.exports = class {
+class Repeater {
   simple(ctx) {
     return this._buildResponse(ctx.req.message);
   }
@@ -36,4 +36,6 @@ module.exports = class {
   _buildResponse(message) {
     return {'message': `You sent: '${message}'.`};
   }
-};
+}
+
+module.exports = Repeater;

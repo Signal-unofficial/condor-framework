@@ -1,8 +1,6 @@
 title: Condor GRPC Framework
 description: A GRPC Framework for Node
 documentation: documentation
-google_analytics: UA-92561419-1
-documentation: documentation
 npm: https://www.npmjs.com/package/condor-framework
 links:
   - Documentation: documentation

@@ -5,7 +5,7 @@ layout: default
 
 # Add your own middleware
 
-You can add custom middleware methods, that will be executed before a request is served. 
+You can add custom middleware methods, that will be executed before a request is served.
 
 ```js
 const app = new Condor();
@@ -19,9 +19,8 @@ app.use(scope, (ctx, next) => {
 
 ## Features
 
-- [Scope](#scope): To determine what packages, services or methods the middleware should be applied
- to.
-- [Controlling the execution flow](#controlling-the-execution-flow): Based on middleware function. 
+- [Scope](#scope): To determine what packages, services or methods the middleware should be applied to.
+- [Controlling the execution flow](#controlling-the-execution-flow): Based on middleware function.
 
 ### Scope
 
@@ -34,7 +33,7 @@ app.use((ctx, next) => {
 });
 ```
 
-Scope can be a package name. 
+Scope can be a package name.
 
 ```js
 app.use('myapp', (ctx, next) => {
@@ -44,7 +43,7 @@ app.use('myapp', (ctx, next) => {
 });
 ```
 
-Or a service name. 
+Or a service name.
 
 ```js
 app.use('myapp.Greeter', (ctx, next) => {
@@ -122,8 +121,8 @@ app.use(scope, (ctx, next) => {
 
 #### Break execution an go to error handlers
 
-If you need to stop the execution or you found an error, you can just throw the error or 
-pass it in `next` function and the error handlers will take care of sending the error 
+If you need to stop the execution or you found an error, you can just throw the error or
+pass it in `next` function and the error handlers will take care of sending the error
 to the client (If no error handler is defined, it will go to the default global error handler).
 
 ```js
@@ -154,13 +153,13 @@ The properties and methods provided by the [context](context) object are documen
 
 ### Next
 
-The `next` parameter is a function used to go to next middleware, it returns a promise with the
-result of the flow or the error that caused the flow to break. It also may receive one parameter,
-when the first parameter is passed it will be taken as an error and will break the flow to go 
-to error handlers explained in the next section.
+The `next` parameter is a function used to go to next middleware,
+it returns a promise with the result of the flow or the error
+that caused the flow to break. It also may receive one parameter,
+when the first parameter is passed it will be taken as an error
+and will break the flow to go to error handlers explained in the next section.
 
-**Note:** If you don't return the `next` function, all code inside `.then` or `.catch` will run 
-independently from the flow after the response is sent.
-
+**Note:** If you don't return the `next` function, all code inside
+`.then` or `.catch` will run independently from the flow after the response is sent.
 
 Next: [Error Handlers](error-handlers)
