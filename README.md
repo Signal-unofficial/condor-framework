@@ -2,8 +2,8 @@
 
 Minimalist, fast framework for building GRPC services in Node JS. It's like **express** for **GRPC**.
 
-[![Build Status](https://travis-ci.org/devsu/condor-framework.svg?branch=master)](https://travis-ci.org/devsu/condor-framework)
-[![Coverage Status](https://coveralls.io/repos/github/devsu/condor-framework/badge.svg?branch=master)](https://coveralls.io/github/devsu/condor-framework?branch=master)
+[![Build Status](https://travis-ci.org/Signal-Unofficial/condor-framework.svg?branch=master)](https://travis-ci.org/Signal-Unofficial/condor-framework)
+[![Coverage Status](https://coveralls.io/repos/github/Signal-Unofficial/condor-framework/badge.svg?branch=master)](https://coveralls.io/github/Signal-Unofficial/condor-framework?branch=master)
 
 ## Status
 
@@ -11,7 +11,7 @@ Minimalist, fast framework for building GRPC services in Node JS. It's like **ex
 
 ## Highlights
 
-- Built on top of Google's [grpc](https://www.npmjs.com/package/grpc) module
+- Built on top of Google's [@grpc/grpc-js](https://www.npmjs.com/package/@grpc/grpc-js) module
 - Focus on simplicity and high performance
 - Fully covered by tests
 - Promise based, which means **no callbacks**
