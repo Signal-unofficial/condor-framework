@@ -1,17 +1,17 @@
-# GRPC Requests 
+# GRPC Requests
 
-A GRPC call can have 3 different types of request to establish a communication between the server 
-and the client. 
+A GRPC call can have 3 different types of request to establish a communication
+between the server and the client.
 
 ## Types of requests
 
-- [Simple](#simple) 
-- [Unidirectional streams](#unidirectional-streams) 
+- [Simple](#simple)
+- [Unidirectional streams](#unidirectional-streams)
 - [Bidirectional streams](#bidirectional-streams)
 
 ### Simple
 
-The simple request is when the server and client only make a request with an object. 
+The simple request is when the server and client only make a request with an object.
 
 The `.proto` file should be defined like this:
 

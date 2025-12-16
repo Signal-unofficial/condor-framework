@@ -31,7 +31,6 @@ layout: home
   .start();
 </pre></div>
 
-
 ### Status
 
 ~Condor is working, but it's in *ALPHA* stage. We're using it to build a large system that will be in production soon.~

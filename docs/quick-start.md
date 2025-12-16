@@ -66,44 +66,44 @@ const app = new Condor(options)
 node index.js
 ```
 
-### 6. To test your app with a client. 
+### 6. To test your app with a client
 
-  - Add required dependencies
+- Add required dependencies
+
+  ```bash
+  npm i --save grpc
+  ```
+
+- On your client start script (e.g. `client.js`) add the following lines:
+
+  ```js
+  var greeterProto = load('./protos/myapp/greeter.proto');
+  var client = new greeterProto.myapp.Greeter('127.0.0.1:50051', grpc.credentials.createInsecure());
   
-    ```bash
-    npm i --save grpc
-    ```
+  function sayHello(person) {
+    client.sayHello(person, (error, greeting) => {
+      if (error) {
+        console.log(error);
+        return;
+      }
+      console.log(greeting);
+    });
+  }
   
-  - On your client start script (e.g. `client.js`) add the following lines:
-  
-    ```js
-    var greeterProto = grpc.load('./protos/myapp/greeter.proto');
-    var client = new greeterProto.myapp.Greeter('127.0.0.1:50051', grpc.credentials.createInsecure());
-    
-    function sayHello(person) {
-      client.sayHello(person, (error, greeting) => {
-        if (error) {
-          console.log(error);
-          return;
-        }
-        console.log(greeting);
-      });
-    }
-    
-    sayHello({ 'name': 'Peter Pan' });
-    ```
-  
-  - Execute the client (on another terminal, while server is running)
-  
-    ```bash
-    node client.js
-    ```
+  sayHello({ 'name': 'Peter Pan' });
+  ```
+
+- Execute the client (on another terminal, while server is running)
+
+  ```bash
+  node client.js
+  ```
 
 That's all. You have created your GRPC service in node js with middleware support.
 
 ### Next steps
 
-- You can take a look at the ready to use [middleware modules](related-modules-and-middleware) 
+- You can take a look at the ready to use [middleware modules](related-modules-and-middleware)
 - Or dive into the next pages to understand how to implement services and write your own middleware and error handlers.
 
 Next: [Adding Services](adding-services)

@@ -1,11 +1,27 @@
-const grpc = require('grpc');
+const grpc = require('@grpc/grpc-js');
 const fs = require('fs');
 const Condor = require('../../lib/condor');
 const Repeater = require('./repeater');
 const Car = require('./car');
+const load = require('../../lib/protoLoader');
+const Context = require('../../lib/context');
 
 describe('condor framework', () => {
-  let condor, repeaterClient, carClient, message, expectedResponse, count, countErrors;
+  let
+    /** @type {Condor} */
+    condor,
+    /** @type {Repeater} */
+    repeaterClient,
+    /** @type {Car} */
+    carClient,
+    /** @type {{message: string}} */
+    message,
+    /** @type {{message: string}} */
+    expectedResponse,
+    /** @type {number} */
+    count,
+    /** @type {number} */
+    countErrors;
 
   beforeAll(() => {
     // start server
@@ -17,35 +33,52 @@ describe('condor framework', () => {
     condor = new Condor(options)
       .add('testapp/repeater.proto', 'RepeaterService', new Repeater())
       .add('transport/land/car.proto', 'CarService', new Car())
-      .use('testapp.repeater', (context, next) => {
+      .use((
+        /** @type {Context} */ context,
+        /** @type {(error?: Error | string) => any} */ next
+      ) => {
+        count++;
+        return next();
+      }, 'testapp.repeater')
+      .use((
+        /** @type {Context} */ context,
+        /** @type {(error?: Error | string) => any} */ next
+      ) => {
         count++;
         return next();
       })
-      .use((context, next) => {
-        count++;
-        return next();
-      })
-      .use((context, next) => {
+      .use((
+        /** @type {Context} */ context,
+        /** @type {(error?: Error | string) => any} */ next
+      ) => {
         // not returning next(). To test fix for
         // https://github.com/devsu/condor-framework/issues/40
         next();
       })
-      .addErrorHandler((error, context, next) => {
+      .addErrorHandler((
+        /** @type {string | Error | undefined} */ error,
+        /** @type {Context} */ context,
+        /** @type {(error?: Error | string) => any} */ next
+      ) => {
         countErrors++;
         return next(error);
       })
-      .addErrorHandler('transport.land.CarService.insert', (error, context, next) => {
+      .addErrorHandler((
+        /** @type {string | Error | undefined} */ error,
+        /** @type {Context} */ context,
+        /** @type {(error?: Error | string) => any} */ next
+      ) => {
         countErrors++;
         return next(error);
-      })
+      }, 'transport.land.CarService.insert')
       .start();
 
     // start client
-    const repeaterProto = grpc.load('spec/protos/testapp/repeater.proto');
+    const repeaterProto = load('spec/protos/testapp/repeater.proto');
     repeaterClient = new repeaterProto.testapp.repeater.RepeaterService('127.0.0.1:9999',
       grpc.credentials.createInsecure());
 
-    const carProto = grpc.load('spec/protos/transport/land/car.proto');
+    const carProto = load('spec/protos/transport/land/car.proto');
     carClient = new carProto.transport.land.CarService('127.0.0.1:9999',
       grpc.credentials.createInsecure());
   });
@@ -172,7 +205,7 @@ describe('condor framework', () => {
         .add('testapp/repeater.proto', 'RepeaterService', new Repeater())
         .start();
       const sslCreds = grpc.credentials.createSsl(fs.readFileSync('spec/ssl/server.crt'));
-      const repeaterProto = grpc.load('spec/protos/testapp/repeater.proto');
+      const repeaterProto = load('spec/protos/testapp/repeater.proto');
       repeaterClient = new repeaterProto.testapp.repeater.RepeaterService('localhost:50051',
         sslCreds);
 
@@ -183,4 +216,3 @@ describe('condor framework', () => {
     });
   });
 });
-
