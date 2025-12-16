@@ -77,7 +77,7 @@ node index.js
 - On your client start script (e.g. `client.js`) add the following lines:
 
   ```js
-  var greeterProto = grpc.load('./protos/myapp/greeter.proto');
+  var greeterProto = load('./protos/myapp/greeter.proto');
   var client = new greeterProto.myapp.Greeter('127.0.0.1:50051', grpc.credentials.createInsecure());
   
   function sayHello(person) {

@@ -11,10 +11,10 @@ You can add custom middleware methods, that will be executed before a request is
 const app = new Condor();
 const scope = 'myapp';
 
-app.use(scope, (ctx, next) => {
+app.use((ctx, next) => {
   console.log('Request:', ctx.req);
   return next();
-});
+}, scope);
 ```
 
 ## Features
@@ -36,31 +36,31 @@ app.use((ctx, next) => {
 Scope can be a package name.
 
 ```js
-app.use('myapp', (ctx, next) => {
+app.use((ctx, next) => {
   // Will execute for every request to the services in the `myapp` package
   console.log('Request:', ctx.req);
   return next();
-});
+}, 'myapp');
 ```
 
 Or a service name.
 
 ```js
-app.use('myapp.Greeter', (ctx, next) => {
+app.use((ctx, next) => {
   // will execute for every request to any method in myapp.Greeter
   console.log('Request:', ctx.req);
   return next();
-});
+}, 'myapp.Greeter');
 ```
 
 Or a specific method name.
 
 ```js
-app.use('myapp.Greeter.sayHello', (ctx, next) => {
+app.use((ctx, next) => {
   // will execute for every request to the myapp.Greeter.sayHello method
   console.log('Request:', ctx.req);
   return next();
-});
+}, 'myapp.Greeter.sayHello');
 ```
 
 ### Controlling the execution flow
@@ -74,18 +74,18 @@ If the middleware method doesn't perform an operation that changes or generates 
  return a call to `next` to continue with the normal flow.
 
 ```js
-app.use(scope, (ctx, next) => {
+app.use((ctx, next) => {
   // Log the request, and continue
   console.log('Request:', ctx.req);
   return next();
-});
+}, scope);
 ```
 
 You can also do make changes after a response using the `next.then`, the `next` function
 returns a promise so `.catch` is also available when an error is not handled.
 
 ```js
-app.use(scope, (ctx, next) => {
+app.use((ctx, next) => {
   // Log the request, response and continue
   console.log('Request:', ctx.req);
   return next().then((result) => {
@@ -93,7 +93,7 @@ app.use(scope, (ctx, next) => {
   }).catch((error) => {
     console.log('Logging error', error);
   });
-});
+}, scope);
 ```
 
 #### Responding to the user
@@ -102,21 +102,21 @@ To send a response to the user use `context.send` method with an object, `next` 
  need to be called.
 
 ```js
-app.use(scope, (ctx) => {
+app.use((ctx) => {
   // Respond to the user, next middleware and implementation are not executed
   ctx.send({'message': 'any value'});
-});
+}, scope);
 ```
 
 You can change the response using `next.then` and use `ctx.send` to overwrite the response
 after it was sent.
 
 ```js
-app.use(scope, (ctx, next) => {
+app.use((ctx, next) => {
   return next().then(() => {
     ctx.send({'message': 'another value'});
   });
-});
+}, scope);
 ```
 
 #### Break execution an go to error handlers

@@ -15,11 +15,11 @@ or a parameter is passed to the next function
 const app = new Condor();
 const scope = 'myapp';
 
-app.addErrorHandler(scope, (error, ctx, next) => {
+app.addErrorHandler((error, ctx, next) => {
   console.error('Something went wrong', error);
   console.error('for the request', ctx.req);
   return next(error);
-});
+}, scope);
 ```
 
 ## Features
@@ -63,9 +63,9 @@ app.addErrorHandler((error, ctx, next) => {
   return next(newError);
 });
 
-app.addErrorHandler('myapp', () => {
+app.addErrorHandler(() => {
   throw new Error('An error has ocurred');
-});
+}, 'myapp');
 ```
 
 The modified error will be passed to the next error handler, and finally to the client.
